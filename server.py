@@ -1,8 +1,8 @@
 import os
 from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
-from game import LudoGame, games
-
+from game import LudoGame
+games = {}
 app = FastAPI(title="Ludo Bot Server")
 
 class MoveRequest(BaseModel):
