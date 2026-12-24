@@ -62,6 +62,6 @@ async def move_piece(payload: MoveRequest) -> Optional[Dict[str, Any]]:
         raise HTTPException(status_code=400, detail="Invalid move")
     return {"status": "moved", "success": True}
 
-if__name__== "__main"__:
+if __name__== "__main"__:
 
 uvicorn.run("server:app", host="0.0.0.0", port=10000)  
