@@ -41,7 +41,7 @@ async def roll_dice(payload: Dict[str, Any]) -> Optional[Dict[str, Any]]:
         raise HTTPException(status_code=404, detail="Game not found")
     current_player = game.get_current_player()
     if not current_player or current_player.user_id != int(user_id):
-        rise HTTPException(status_code=403, detail="Not your turn")
+        raise HTTPException(status_code=403, detail="Not your turn")
     steps = game.roll_dice()
     return {"status": "rolled", "steps": steps}
 
