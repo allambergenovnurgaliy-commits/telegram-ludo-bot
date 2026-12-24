@@ -1,0 +1,2 @@
+# Bu loyiha Node.js (node:sqlite, node:crypto, fetch) da yozilgan;
+# tashqi Python kutubxonalari talab qilinmaydi.
