@@ -32,7 +32,7 @@ async def add_player(payload: Dict[str, Any]) -> Optional[Dict[str, Any]]:
     return {"status": "added", "player": {"user_id": player.user_id, "color": player.color}}
 
 @app.post("/game/roll")
-async def roll_dice(payload: Dict[str, Any]) -> Optional[Dict[str, Any]:
+async def roll_dice(payload: Dict[str, Any]) -> Optional[Dict[str, Any]]:
     user_id = payload.get("user_id")
     if not user_id:
         raise HTTPException(status_code=400, detail="Missing user_id")
