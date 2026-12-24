@@ -46,20 +46,20 @@ async def roll_dice(payload: Dict[str, Any]) -> Optional[Dict[str, Any]]:
     return {"status": "rolled", "steps": steps}
 
 @app.post("/game/move")
-async def move_piece(payload: MoveRequest) -> Optional[Dict[str, Any]:
+async def move_piece(payload: MoveRequest) -> Optional[Dict[str, Any]]:
     game = games.get("default")
     if not game:
-        rise HTTPException(status_code=404, detail="Game not found")
+        raise HTTPException(status_code=404, detail="Game not found")
     player = game.get_current_player()
     if not player or player.user_id != payload.user_id:
-        rise HTTPException(status_code=403, detail="Not your turn")
+        raise HTTPException(status_code=403, detail="Not your turn")
     success = game.move_piece(
         player=player,
         piece_id=payload.piece_id,
         steps=payload.steps,
     )
     if not success:
-        rise HTTPException(status_code=400, detail="Invalid move")
+        raise HTTPException(status_code=400, detail="Invalid move")
     return {"status": "moved", "success": True}
 
 if name == "main":
