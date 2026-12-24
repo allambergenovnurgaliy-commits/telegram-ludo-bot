@@ -18,7 +18,7 @@ async def get_state() -> Dict[str, Any]:
     return games["default"].get_game_state()
 
 @app.post("/game/add_player")
-async def add_player(payload: Dict[str, Any]) -> Optional[Dict[str, Any]:
+async def add_player(payload: Dict[str, Any]) -> Optional[Dict[str, Any]]:
     user_id = payload.get("user_id")
     color = payload.get("color")
     if not user_id or not color:
