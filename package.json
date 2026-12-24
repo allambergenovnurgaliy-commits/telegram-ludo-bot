@@ -1,0 +1,10 @@
+{
+  "name": "tg-ludo",
+  "private": true,
+  "engines": {
+    "node": "24.x"
+  },
+  "scripts": {
+    "start": "node --env-file-if-exists=.env server.js"
+  }
+}
