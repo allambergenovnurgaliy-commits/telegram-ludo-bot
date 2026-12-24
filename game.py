@@ -1,6 +1,6 @@
+from typing import Dict, List, Optional, Any
 import random
 from dataclasses import dataclass, field
-from typing import Dict, List, Optional
 
 COLORS = ["red", "green", "yellow", "blue"]
 
@@ -19,7 +19,7 @@ class Player:
     color: str
     pieces: List[Piece] = field(default_factory=list)
 
-    def post_init(self):
+    def __post_init__(self):
         for i in range(4):
             self.pieces.append(Piece(color=self.color, id=i, home_position=i))
 
