@@ -21,7 +21,7 @@ class Player:
 
     def post_init(self):
         for i in range(4):
-            self.pieces.append(Piece(color=self.color, id=i, home_position=i)
+            self.pieces.append(Piece(color=self.color, id=i, home_position=i))
 
 class LudoGame:
     def init(self):
